@@ -1,6 +1,6 @@
 '*********************************************************************
 '*
-'* $Id: yocto_wireless.vb version 2.1.16695 (build 76695) $
+'* $Id: yocto_wireless.vb version 2.1.17561 (build 77561) $
 '*
 '* Implements yFindWireless(), the high-level API for Wireless functions
 '*
@@ -607,7 +607,27 @@ Module yocto_wireless
     ''' </para>
     '''/
     Public Overridable Function joinNetwork(ssid As String, securityKey As String) As Integer
-      Return Me.set_wlanConfig("INFRA:" + ssid + "\" + securityKey)
+      Dim klen As Integer = 0
+      Dim typ As String
+      Dim tmp As String
+      klen = (securityKey).Length
+      If (klen >= 44 AndAlso klen <=60) Then
+        REM //obfuscated key
+        Return Me.set_wlanConfig("INFRA:" + ssid + "\" + securityKey)
+      Else
+        typ = "WPA:"
+        If (klen > 4) Then
+          tmp = (securityKey).Substring(0, 4)
+          If (tmp = "WPA:") Then
+            securityKey = (securityKey).Substring(4, klen)
+          End If
+          If (tmp = "WEP:") Then
+            securityKey = (securityKey).Substring(4, klen)
+            typ = "WEP:"
+          End If
+        End If
+        Return Me.set_wlanConfig("INFRA:" + ssid + "\" + typ + "" + securityKey)
+      End If
     End Function
 
     '''*

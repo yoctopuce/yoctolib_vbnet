@@ -1,6 +1,6 @@
 '/********************************************************************
 '*
-'* $Id: yocto_api.vb version 2.1.16695 (build 76695) $
+'* $Id: yocto_api.vb version 2.1.17561 (build 77561) $
 '*
 '* High-level programming interface, common to all modules
 '*
@@ -820,7 +820,7 @@ Module yocto_api
 
   Public Const YOCTO_API_VERSION_STR As String = "2.0"
   Public Const YOCTO_API_VERSION_BCD As Integer = &H0200
-  Public Const YOCTO_API_BUILD_NO As String = "76695"
+  Public Const YOCTO_API_BUILD_NO As String = "77561"
 
   Public Const YOCTO_DEFAULT_PORT As Integer = 4444
   Public Const YOCTO_VENDORID As Integer = &H24E0
@@ -1519,7 +1519,7 @@ Module yocto_api
     '''   This delay impacts only the YoctoHubs and VirtualHub
     '''   which are accessible through the network. By default, this delay is of 20000 milliseconds,
     '''   but depending on your network you may want to change this delay,
-    '''   gor example if your network infrastructure is based on a GSM connection.
+    '''   for example if your network infrastructure is based on a GSM connection.
     ''' </para>
     ''' <para>
     ''' </para>
@@ -2325,7 +2325,7 @@ Module yocto_api
     '''   This delay impacts only the YoctoHubs and VirtualHub
     '''   which are accessible through the network. By default, this delay is of 20000 milliseconds,
     '''   but depending on your network you may want to change this delay,
-    '''   gor example if your network infrastructure is based on a GSM connection.
+    '''   for example if your network infrastructure is based on a GSM connection.
     ''' </para>
     ''' <para>
     ''' </para>
@@ -2440,7 +2440,7 @@ Module yocto_api
       Dim version As String = ""
       Dim apidate As String = ""
       yapiGetAPIVersion(version, apidate)
-      Return  "2.1.16695 (" + version + ")"
+      Return  "2.1.17561 (" + version + ")"
     End Function
 
 
